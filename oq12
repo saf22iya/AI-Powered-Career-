@@ -1,1 +1,31 @@
-aa
+# AI-Powered Career Recommendation System
+# Implements Functional Requirement FR2
+
+def recommend_career(gpa, subject_scores):
+    total_score = 0
+
+    # Loop through subject scores
+    for score in subject_scores:
+        total_score += score
+
+    # Calculate average score
+    average_score = total_score / len(subject_scores)
+
+    # Decision making using if–else
+    if gpa >= 3.5 and average_score >= 80:
+        career = "Engineering or Data Science"
+    elif gpa >= 2.5 and average_score >= 65:
+        career = "Business or IT"
+    else:
+        career = "Foundation or Skill-Based Programs"
+
+    return career
+
+
+# Example execution
+student_gpa = 2.8
+student_scores = [70, 68, 72]
+
+result = recommend_career(student_gpa, student_scores)
+print("Recommended Career:", result)
+
